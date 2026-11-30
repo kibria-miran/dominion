@@ -1,0 +1,284 @@
+[
+  {
+    "id": "monument",
+    "name": "Monument",
+    "cost": 40,
+    "upkeep": 1,
+    "tech": null,
+    "effects": {
+      "culture": 1
+    }
+  },
+  {
+    "id": "granary",
+    "name": "Granary",
+    "cost": 50,
+    "upkeep": 1,
+    "tech": null,
+    "effects": {
+      "food": 2,
+      "growth": 0.1
+    }
+  },
+  {
+    "id": "barracks",
+    "name": "Barracks",
+    "cost": 60,
+    "upkeep": 1,
+    "tech": "bronze_working",
+    "effects": {
+      "unit_xp": 4
+    }
+  },
+  {
+    "id": "walls",
+    "name": "Walls",
+    "cost": 55,
+    "upkeep": 0,
+    "tech": "masonry",
+    "effects": {
+      "city_defense": 0.3,
+      "hp": 20
+    }
+  },
+  {
+    "id": "library",
+    "name": "Library",
+    "cost": 65,
+    "upkeep": 1,
+    "tech": "writing",
+    "effects": {
+      "science": 2
+    }
+  },
+  {
+    "id": "market",
+    "name": "Market",
+    "cost": 65,
+    "upkeep": 1,
+    "tech": "currency",
+    "effects": {
+      "gold": 3
+    }
+  },
+  {
+    "id": "temple",
+    "name": "Temple",
+    "cost": 55,
+    "upkeep": 1,
+    "tech": "pottery",
+    "effects": {
+      "happiness": 1,
+      "culture": 1
+    }
+  },
+  {
+    "id": "stable",
+    "name": "Stable",
+    "cost": 60,
+    "upkeep": 1,
+    "tech": "horseback_riding",
+    "effects": {
+      "prod": 1,
+      "unit_xp": 2
+    }
+  },
+  {
+    "id": "forge",
+    "name": "Forge",
+    "cost": 70,
+    "upkeep": 1,
+    "tech": "iron_working",
+    "effects": {
+      "prod": 2
+    }
+  },
+  {
+    "id": "lighthouse",
+    "name": "Lighthouse",
+    "cost": 60,
+    "upkeep": 1,
+    "tech": "sailing",
+    "effects": {
+      "food": 1,
+      "gold": 1
+    }
+  },
+  {
+    "id": "harbor",
+    "name": "Harbor",
+    "cost": 80,
+    "upkeep": 1,
+    "tech": "sailing",
+    "effects": {
+      "gold": 2,
+      "food": 1
+    }
+  },
+  {
+    "id": "aqueduct",
+    "name": "Aqueduct",
+    "cost": 90,
+    "upkeep": 1,
+    "tech": "engineering",
+    "effects": {
+      "food": 2,
+      "happiness": 1
+    }
+  },
+  {
+    "id": "workshop",
+    "name": "Workshop",
+    "cost": 80,
+    "upkeep": 1,
+    "tech": "construction",
+    "effects": {
+      "prod": 2
+    }
+  },
+  {
+    "id": "amphitheater",
+    "name": "Amphitheater",
+    "cost": 70,
+    "upkeep": 1,
+    "tech": "philosophy",
+    "effects": {
+      "culture": 2
+    }
+  },
+  {
+    "id": "courthouse",
+    "name": "Courthouse",
+    "cost": 90,
+    "upkeep": 1,
+    "tech": "printing_press",
+    "effects": {
+      "happiness": 2
+    }
+  },
+  {
+    "id": "university",
+    "name": "University",
+    "cost": 120,
+    "upkeep": 2,
+    "tech": "education",
+    "effects": {
+      "science": 4
+    }
+  },
+  {
+    "id": "castle",
+    "name": "Castle",
+    "cost": 110,
+    "upkeep": 1,
+    "tech": "feudalism",
+    "effects": {
+      "city_defense": 0.4,
+      "hp": 30
+    }
+  },
+  {
+    "id": "garden",
+    "name": "Garden",
+    "cost": 75,
+    "upkeep": 1,
+    "tech": "calendar",
+    "effects": {
+      "happiness": 1,
+      "growth": 0.1
+    }
+  },
+  {
+    "id": "bank",
+    "name": "Bank",
+    "cost": 130,
+    "upkeep": 2,
+    "tech": "guilds",
+    "effects": {
+      "gold": 5
+    }
+  },
+  {
+    "id": "cathedral",
+    "name": "Cathedral",
+    "cost": 140,
+    "upkeep": 2,
+    "tech": "education",
+    "effects": {
+      "happiness": 3,
+      "culture": 3
+    }
+  },
+  {
+    "id": "observatory",
+    "name": "Observatory",
+    "cost": 130,
+    "upkeep": 2,
+    "tech": "astronomy",
+    "effects": {
+      "science": 3
+    }
+  },
+  {
+    "id": "windmill",
+    "name": "Windmill",
+    "cost": 110,
+    "upkeep": 1,
+    "tech": "biology",
+    "effects": {
+      "prod": 2,
+      "food": 1
+    }
+  },
+  {
+    "id": "factory",
+    "name": "Factory",
+    "cost": 180,
+    "upkeep": 3,
+    "tech": "steam_power",
+    "effects": {
+      "prod": 5
+    }
+  },
+  {
+    "id": "laboratory",
+    "name": "Laboratory",
+    "cost": 170,
+    "upkeep": 3,
+    "tech": "chemistry",
+    "effects": {
+      "science": 6
+    }
+  },
+  {
+    "id": "power_plant",
+    "name": "Power Plant",
+    "cost": 200,
+    "upkeep": 3,
+    "tech": "electricity",
+    "effects": {
+      "prod": 6
+    }
+  },
+  {
+    "id": "stock_exchange",
+    "name": "Stock Exchange",
+    "cost": 190,
+    "upkeep": 3,
+    "tech": "economics",
+    "effects": {
+      "gold": 8
+    }
+  },
+  {
+    "id": "seaport",
+    "name": "Seaport",
+    "cost": 150,
+    "upkeep": 2,
+    "tech": "navigation",
+    "effects": {
+      "gold": 4,
+      "food": 2
+    }
+  }
+]

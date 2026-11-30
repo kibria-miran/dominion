@@ -1,0 +1,689 @@
+[
+  {
+    "id": "agriculture",
+    "name": "Agriculture",
+    "era": 1,
+    "cost": 12,
+    "prereqs": [],
+    "unlocks": {
+      "improvements": [
+        "farm"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "pottery",
+    "name": "Pottery",
+    "era": 1,
+    "cost": 14,
+    "prereqs": [
+      "agriculture"
+    ],
+    "unlocks": {
+      "buildings": [
+        "temple"
+      ]
+    },
+    "modifiers": {
+      "growth_bonus": 0.15
+    }
+  },
+  {
+    "id": "mining",
+    "name": "Mining",
+    "era": 1,
+    "cost": 16,
+    "prereqs": [
+      "agriculture"
+    ],
+    "unlocks": {
+      "improvements": [
+        "mine",
+        "lumber_camp"
+      ]
+    },
+    "modifiers": {
+      "production_bonus": 0.1
+    }
+  },
+  {
+    "id": "the_wheel",
+    "name": "The Wheel",
+    "era": 1,
+    "cost": 18,
+    "prereqs": [
+      "agriculture"
+    ],
+    "unlocks": {
+      "units": [
+        "chariot"
+      ]
+    },
+    "modifiers": {
+      "movement_bonus": 1.0
+    }
+  },
+  {
+    "id": "masonry",
+    "name": "Masonry",
+    "era": 1,
+    "cost": 18,
+    "prereqs": [
+      "mining"
+    ],
+    "unlocks": {
+      "buildings": [
+        "walls"
+      ],
+      "wonders": [
+        "pyramids"
+      ]
+    },
+    "modifiers": {
+      "city_defense": 0.25
+    }
+  },
+  {
+    "id": "animal_husbandry",
+    "name": "Animal Husbandry",
+    "era": 1,
+    "cost": 16,
+    "prereqs": [
+      "agriculture"
+    ],
+    "unlocks": {
+      "improvements": [
+        "pasture"
+      ]
+    },
+    "modifiers": {
+      "food_bonus": 0.1
+    }
+  },
+  {
+    "id": "archery",
+    "name": "Archery",
+    "era": 1,
+    "cost": 20,
+    "prereqs": [
+      "animal_husbandry"
+    ],
+    "unlocks": {
+      "units": [
+        "archer",
+        "longbowman"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "sailing",
+    "name": "Sailing",
+    "era": 1,
+    "cost": 20,
+    "prereqs": [
+      "the_wheel"
+    ],
+    "unlocks": {
+      "units": [
+        "galley"
+      ],
+      "buildings": [
+        "lighthouse",
+        "harbor"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "writing",
+    "name": "Writing",
+    "era": 2,
+    "cost": 28,
+    "prereqs": [
+      "pottery"
+    ],
+    "unlocks": {
+      "buildings": [
+        "library"
+      ],
+      "wonders": [
+        "great_library"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "bronze_working",
+    "name": "Bronze Working",
+    "era": 2,
+    "cost": 26,
+    "prereqs": [
+      "mining"
+    ],
+    "unlocks": {
+      "units": [
+        "spearman"
+      ],
+      "buildings": [
+        "barracks"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "horseback_riding",
+    "name": "Horseback Riding",
+    "era": 2,
+    "cost": 28,
+    "prereqs": [
+      "animal_husbandry"
+    ],
+    "unlocks": {
+      "units": [
+        "horseman"
+      ],
+      "buildings": [
+        "stable"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "currency",
+    "name": "Currency",
+    "era": 2,
+    "cost": 30,
+    "prereqs": [
+      "bronze_working"
+    ],
+    "unlocks": {
+      "buildings": [
+        "market"
+      ]
+    },
+    "modifiers": {
+      "gold_bonus": 0.1
+    }
+  },
+  {
+    "id": "iron_working",
+    "name": "Iron Working",
+    "era": 2,
+    "cost": 34,
+    "prereqs": [
+      "bronze_working"
+    ],
+    "unlocks": {
+      "units": [
+        "swordsman"
+      ],
+      "buildings": [
+        "forge"
+      ]
+    },
+    "modifiers": {
+      "attack_bonus": 0.05
+    }
+  },
+  {
+    "id": "mathematics",
+    "name": "Mathematics",
+    "era": 2,
+    "cost": 32,
+    "prereqs": [
+      "writing"
+    ],
+    "unlocks": {
+      "units": [
+        "catapult"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "construction",
+    "name": "Construction",
+    "era": 2,
+    "cost": 36,
+    "prereqs": [
+      "masonry"
+    ],
+    "unlocks": {
+      "buildings": [
+        "workshop"
+      ]
+    },
+    "modifiers": {
+      "city_defense": 0.15
+    }
+  },
+  {
+    "id": "calendar",
+    "name": "Calendar",
+    "era": 2,
+    "cost": 30,
+    "prereqs": [
+      "the_wheel"
+    ],
+    "unlocks": {
+      "buildings": [
+        "garden"
+      ],
+      "wonders": [
+        "hanging_gardens"
+      ]
+    },
+    "modifiers": {
+      "culture_bonus": 0.1
+    }
+  },
+  {
+    "id": "engineering",
+    "name": "Engineering",
+    "era": 3,
+    "cost": 50,
+    "prereqs": [
+      "construction",
+      "mathematics"
+    ],
+    "unlocks": {
+      "buildings": [
+        "aqueduct"
+      ],
+      "wonders": [
+        "grand_canal"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "philosophy",
+    "name": "Philosophy",
+    "era": 3,
+    "cost": 45,
+    "prereqs": [
+      "writing"
+    ],
+    "unlocks": {
+      "buildings": [
+        "amphitheater"
+      ],
+      "wonders": [
+        "oracle"
+      ]
+    },
+    "modifiers": {
+      "science_bonus": 0.1
+    }
+  },
+  {
+    "id": "feudalism",
+    "name": "Feudalism",
+    "era": 3,
+    "cost": 55,
+    "prereqs": [
+      "iron_working",
+      "horseback_riding"
+    ],
+    "unlocks": {
+      "units": [
+        "pikeman",
+        "knight"
+      ],
+      "buildings": [
+        "castle"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "guilds",
+    "name": "Guilds",
+    "era": 3,
+    "cost": 55,
+    "prereqs": [
+      "currency"
+    ],
+    "unlocks": {
+      "buildings": [
+        "bank"
+      ]
+    },
+    "modifiers": {
+      "gold_bonus": 0.1
+    }
+  },
+  {
+    "id": "education",
+    "name": "Education",
+    "era": 3,
+    "cost": 60,
+    "prereqs": [
+      "philosophy"
+    ],
+    "unlocks": {
+      "buildings": [
+        "university",
+        "cathedral"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "machinery",
+    "name": "Machinery",
+    "era": 3,
+    "cost": 60,
+    "prereqs": [
+      "engineering"
+    ],
+    "unlocks": {
+      "units": [
+        "crossbowman"
+      ]
+    },
+    "modifiers": {
+      "production_bonus": 0.1
+    }
+  },
+  {
+    "id": "gunpowder",
+    "name": "Gunpowder",
+    "era": 3,
+    "cost": 70,
+    "prereqs": [
+      "feudalism"
+    ],
+    "unlocks": {
+      "units": [
+        "musketman"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "astronomy",
+    "name": "Astronomy",
+    "era": 3,
+    "cost": 65,
+    "prereqs": [
+      "calendar"
+    ],
+    "unlocks": {
+      "buildings": [
+        "observatory"
+      ]
+    },
+    "modifiers": {
+      "vision_bonus": 1.0
+    }
+  },
+  {
+    "id": "printing_press",
+    "name": "Printing Press",
+    "era": 4,
+    "cost": 85,
+    "prereqs": [
+      "education"
+    ],
+    "unlocks": {
+      "buildings": [
+        "courthouse"
+      ]
+    },
+    "modifiers": {
+      "science_bonus": 0.1
+    }
+  },
+  {
+    "id": "metallurgy",
+    "name": "Metallurgy",
+    "era": 4,
+    "cost": 90,
+    "prereqs": [
+      "gunpowder"
+    ],
+    "unlocks": {
+      "units": [
+        "cannon"
+      ],
+      "wonders": [
+        "colossus"
+      ]
+    },
+    "modifiers": {
+      "attack_bonus": 0.1
+    }
+  },
+  {
+    "id": "banking",
+    "name": "Banking",
+    "era": 4,
+    "cost": 85,
+    "prereqs": [
+      "guilds"
+    ],
+    "unlocks": {
+      "units": [
+        "cavalry"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "navigation",
+    "name": "Navigation",
+    "era": 4,
+    "cost": 90,
+    "prereqs": [
+      "astronomy"
+    ],
+    "unlocks": {
+      "units": [
+        "trireme",
+        "galleon"
+      ],
+      "buildings": [
+        "seaport"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "chemistry",
+    "name": "Chemistry",
+    "era": 4,
+    "cost": 95,
+    "prereqs": [
+      "printing_press"
+    ],
+    "unlocks": {
+      "buildings": [
+        "laboratory"
+      ]
+    },
+    "modifiers": {
+      "science_bonus": 0.15
+    }
+  },
+  {
+    "id": "economics",
+    "name": "Economics",
+    "era": 4,
+    "cost": 90,
+    "prereqs": [
+      "banking"
+    ],
+    "unlocks": {
+      "buildings": [
+        "stock_exchange"
+      ]
+    },
+    "modifiers": {
+      "gold_bonus": 0.15
+    }
+  },
+  {
+    "id": "steam_power",
+    "name": "Steam Power",
+    "era": 4,
+    "cost": 110,
+    "prereqs": [
+      "chemistry",
+      "metallurgy"
+    ],
+    "unlocks": {
+      "units": [
+        "ironclad",
+        "artillery"
+      ],
+      "buildings": [
+        "factory"
+      ]
+    },
+    "modifiers": {
+      "production_bonus": 0.15
+    }
+  },
+  {
+    "id": "biology",
+    "name": "Biology",
+    "era": 4,
+    "cost": 100,
+    "prereqs": [
+      "education"
+    ],
+    "unlocks": {
+      "buildings": [
+        "windmill"
+      ]
+    },
+    "modifiers": {
+      "growth_bonus": 0.1
+    }
+  },
+  {
+    "id": "electricity",
+    "name": "Electricity",
+    "era": 5,
+    "cost": 140,
+    "prereqs": [
+      "steam_power"
+    ],
+    "unlocks": {
+      "buildings": [
+        "power_plant"
+      ]
+    },
+    "modifiers": {
+      "production_bonus": 0.1
+    }
+  },
+  {
+    "id": "industrialization",
+    "name": "Industrialization",
+    "era": 5,
+    "cost": 150,
+    "prereqs": [
+      "economics",
+      "steam_power"
+    ],
+    "unlocks": {
+      "units": [
+        "rifleman"
+      ]
+    },
+    "modifiers": {
+      "prod_bonus": 0.15
+    }
+  },
+  {
+    "id": "combustion",
+    "name": "Combustion",
+    "era": 5,
+    "cost": 160,
+    "prereqs": [
+      "industrialization"
+    ],
+    "unlocks": {
+      "units": [
+        "infantry",
+        "tank"
+      ],
+      "improvements": [
+        "well"
+      ]
+    },
+    "modifiers": {}
+  },
+  {
+    "id": "flight",
+    "name": "Flight",
+    "era": 5,
+    "cost": 170,
+    "prereqs": [
+      "combustion"
+    ],
+    "unlocks": {},
+    "modifiers": {
+      "vision_bonus": 1.0
+    }
+  },
+  {
+    "id": "radio",
+    "name": "Radio",
+    "era": 5,
+    "cost": 170,
+    "prereqs": [
+      "electricity"
+    ],
+    "unlocks": {},
+    "modifiers": {
+      "culture_bonus": 0.2
+    }
+  },
+  {
+    "id": "computers",
+    "name": "Computers",
+    "era": 5,
+    "cost": 190,
+    "prereqs": [
+      "electricity"
+    ],
+    "unlocks": {},
+    "modifiers": {
+      "science_bonus": 0.2
+    }
+  },
+  {
+    "id": "robotics",
+    "name": "Robotics",
+    "era": 5,
+    "cost": 210,
+    "prereqs": [
+      "computers"
+    ],
+    "unlocks": {},
+    "modifiers": {
+      "prod_bonus": 0.15
+    }
+  },
+  {
+    "id": "space_flight",
+    "name": "Space Flight",
+    "era": 5,
+    "cost": 240,
+    "prereqs": [
+      "robotics",
+      "flight"
+    ],
+    "unlocks": {
+      "wonders": [
+        "apollo_program"
+      ]
+    },
+    "modifiers": {}
+  }
+]
