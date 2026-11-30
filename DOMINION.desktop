@@ -1,0 +1,17 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=DOMINION
+GenericName=4X Strategy Game
+Comment=Play DOMINION, a terminal 4X strategy game
+Exec=xfce4-terminal --disable-server --title=DOMINION --geometry=120x40 -x "/home/kibria/.local/share/dominion/launch.sh"
+Icon=/home/kibria/.local/share/icons/hicolor/scalable/apps/dominion.svg
+Terminal=false
+StartupNotify=true
+Categories=Game;StrategyGame;
+Keywords=dominion;4x;strategy;terminal;game;
+Actions=LoadAutosave;
+
+[Desktop Action LoadAutosave]
+Name=Load Autosave
+Exec=xfce4-terminal --disable-server --title=DOMINION --geometry=120x40 -x "/home/kibria/.local/share/dominion/launch.sh" --load autosave

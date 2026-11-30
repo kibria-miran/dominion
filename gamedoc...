@@ -1,0 +1,278 @@
+PROJECT: "DOMINION" - TERMINAL 4X STRATEGY GAME (SPEC v2)
+=========================================================================
+(Renamed from "Stellar Dominion": the game is land/sea based, not space.)
+
+ROLE
+You are a senior game developer. Build a COMPLETE, fully functional 4X game
+(eXplore, eXpand, eXploit, eXterminate) for the terminal on Arch Linux.
+No placeholders, no TODO stubs. Every feature below must work end to end.
+
+HARD RULES (read first)
+1. Python 3.11+, standard library only (curses). No pip deps except pytest.
+2. core/ NEVER imports curses and does NO I/O except save.py. UI observes
+   state; the engine mutates state ONLY through Commands.
+3. ALL randomness goes through core/rng.py (seeded, state serializable).
+   Never call `random` directly anywhere else.
+4. ALL balance numbers and formulas live in config.py (one place).
+5. Content (units, buildings, techs, events) lives in data/*.json, loaded by
+   ONE loader with hand-rolled schema validation. Adding content must never
+   require touching Python.
+6. Each phase has a Definition of Done (DoD). Do not advance until the DoD
+   passes. Print a short status report after each phase, then continue
+   automatically without asking permission.
+
+TECH / LAUNCH
+- python -m dominion   |  ./run.sh  (set -euo pipefail; exec python3 -m dominion "$@")
+- CLI flags: --version --seed N --map-size {small,medium,large}
+  --map-type {pangaea,continents,islands} --ais N --difficulty
+  {easy,normal,hard,brutal} --turns N --simulate --json --mono --no-color
+  --colorblind --debug --debug-ai --profile --load PATH
+- Startup check: friendly error if $TERM is unset/unsupported or terminal is
+  smaller than 100x30; handle resize live.
+- Crash safety: wrap main loop; on exception OR SIGINT/SIGTERM restore the
+  terminal (curses.endwin via atexit + signal handlers) and write
+  ~/.local/share/dominion/logs/crash-<timestamp>.log (traceback, seed, turn,
+  command log). Use `logging` with a rotating file handler (not print).
+
+PROJECT STRUCTURE
+dominion/
+  __main__.py  cli.py  config.py
+  core/
+    rng.py         seeded RNG, get/set state
+    state.py       GameState: pure dataclass tree (no I/O, no curses)
+    commands.py    Command classes (MoveUnit, Attack, FoundCity, SetProduction,
+                   BuyItem, Research, Fortify, DeclareWar, ProposeTreaty...)
+    events_bus.py  pub/sub (UnitDied, CityCaptured, TechResearched, ...)
+    terrain.py     shared immutable Terrain grid
+    vision.py      PER-FACTION FactionVision (explored/visible); terrain is
+                   NOT mixed with fog
+    map_gen.py     noise, rivers, resources, fair starts, validation
+    pathfinding.py A* (binary heap), cost-map cache per (unit_class,faction),
+                   reachable-tiles-within-MP cache, region graph for AI
+    entities.py    Unit, City, Faction dataclasses
+    economy.py  research.py  combat.py  diplomacy.py  barbarians.py
+    random_events.py  turn.py  victory.py  score.py
+    save.py        atomic JSON save/load + migrations
+    hashing.py     canonical state hash (for determinism tests)
+  ai/
+    beliefs.py     BeliefMap (what the AI has seen, with timestamps/decay)
+    planner.py     goal utility scoring
+    roles.py       unit role assignment
+    personalities.py  Aggressive, Expansionist, Builder, Diplomat (weights)
+    debug.py       --debug-ai overlay data
+  ui/
+    screen.py  map_view.py  panels.py  menus.py  colors.py
+    keymap.py      Keymap dataclass, per-mode bindings; single source of
+                   truth for input handler AND help screen AND rebinding
+  data/  units.json buildings.json techs.json events.json wonders.json
+tools/
+  balance.py       runs sim matrix, writes BALANCE.md (ASCII tables/plots)
+tests/
+README.md  EXTENDING.md  BALANCE.md (generated)
+
+=========================================================================
+GAME RULES (precise)
+=========================================================================
+MAP
+- Sizes: Small 60x30, Medium 90x45, Large 120x60. Types: pangaea,
+  continents, islands. Own value/simplex noise for elevation + moisture.
+- Terrains (distinct glyph+color): Deep Ocean ~, Shallow ',', Plains '.',
+  Grassland '"', Forest T, Hills n, Mountains ^, Desert ':', Swamp %,
+  Tundra _. Each has move cost, defense bonus, vision mod, yields, domain.
+- Rivers: overlay on tiles. Crossing a river costs all remaining MP and gives
+  the defender +25% defense; river-adjacent city gets fresh water (+growth,
+  allows Aqueduct-lite bonus).
+- Resources: Iron, Horses, Gems, Oil, Fertile, Fish, Ruins.
+- Starts: spaced apart, on land with food within 3 tiles, never on a
+  1-tile island; all starts must satisfy invariants (tested).
+
+FOG / EXPLORATION
+- Per-faction vision: Unexplored / Remembered (dim, last-known) / Visible.
+- Vision radius from unit/city, hills +1, forest -1, tech bonuses.
+- Ruins reward table weighted by era and seed; NEVER grants a tech the
+  faction could not reach within 2 tiers of its current research.
+- Explorer unit may enter ruins and foreign borders at peace without war
+  (small relations penalty -2/turn inside borders); cannot enter at war.
+- Minimap panel, redrawn once per turn (not per frame).
+
+CITIES / EXPANSION
+- Found rules: not water/mountain, min distance 3 from ANY city, not adjacent
+  to a foreign border tile, can be on a resource (resource still worked).
+- Fields: name, pop, borders (grow with culture), worked tiles, queue,
+  happiness, buildings, HP/defense. Auto-assign tiles greedily by best
+  yield per citizen (documented); player can override.
+- Growth bucket, starvation, border claims; foreign territory entry needs
+  open borders, else relations penalty.
+- HAPPINESS (config.py): city_unhappy = 1*num_cities_empire_wide_factor
+  + 0.5*pop + war_weariness - luxuries - building_bonuses; clamp; below 0
+  reduces output 25%, below -5 rebels. Exact constants in config.py.
+
+ECONOMY
+- Yields: Food, Production, Gold, Science, Culture. Negative gold disbands
+  units (oldest-weakest first). Production overflow carries over.
+- Rush-buy: cost = remaining_hammers * 4 gold (min 20); doubles for each
+  extra buy in the same city in the same turn. Wonders cannot be bought.
+- Trade routes: BFS over owned road/harbor tiles between two of your cities;
+  max 3 routes per city; one route per city pair; gold scales with distance
+  and pop.
+- 20+ buildings, 6+ wonders (world-unique, losers' progress transfers).
+- Science cost scales per era AND with number of cities (anti-sprawl).
+- Workers: Road, Farm, Mine, Lumber Camp, Pasture, Well; multi-turn;
+  strategic resources require improvement + connection to be usable.
+
+TECH
+- 40+ techs, 5 eras, real DAG. EVERY tech has >=1 concrete unlock or
+  modifier. Validation test: no cycles, prereqs exist, unlock IDs valid, no
+  dead-end leaf without effect.
+
+MILITARY
+- 16+ units with attack/defense/HP/move/vision/range/cost/upkeep/resource/
+  upgrade. Stacking: max 1 military + 1 civilian per tile; city tile holds
+  garrison of 1 military + civilians; when a stack is attacked the strongest
+  defender defends; if it dies, civilians on the tile are captured.
+- ZOC: military land units exert ZOC on adjacent tiles; entering a ZOC tile
+  ends movement (except along own roads/rivers-with-bridge). Civilians exert
+  none.
+- Embarked units: -50% defense, cannot attack, land only on adjacent coast.
+- COMBAT (combat.py, exact):
+    strength = base * (1 + terrain + fortify + veteran + flank + tech)
+               * (0.5 + 0.5*hp/maxhp)
+    flank: +15% per adjacent friendly military unit to the defender, cap +30%
+    win_prob via logistic: p = 1/(1+exp(-k*(A-D)/max(A,D))), clamped [0.05,0.95]
+    damage per round bounded to [10%,90%] of base damage; 3 rounds
+    ranged: attacks without full counter; defender takes counter at 25% if
+    the defender is also ranged or adjacent-melee; max 1 ranged attack/turn
+- ATTACK PREVIEW shows: win %, expected HP loss for BOTH sides, whether
+  defender is expected to die, terrain/flank/fortify modifiers breakdown.
+- XP, promotions (pick 1 of 3), city HP + shooting, walls, capture choice:
+  occupy / raze (puppet cities CUT from scope).
+- Fortify, Sentry, Pillage, Heal, Go-to (multi-turn pathfinding).
+
+DIPLOMACY
+- Relation score -100..100 per pair. Each change stores a `last_reason`
+  string. Passive decay toward 0 by 1 per 5 turns. Weights in config.py for:
+  border tension, shared enemy, trade, broken treaty (-40, decays slowly,
+  visible to all), strength ratio, personality.
+- Actions: peace, declare war, open borders, trade (gold/resources/techs),
+  alliance, demand tribute, denounce.
+- Tech trading: cannot trade techs of the other side's current era+1; max 2
+  techs per era per pair.
+- Alliance: joint-war trigger; if a partner makes unilateral peace, alliance
+  dissolves with a relations penalty. War weariness applies per war.
+- AI explains refusals using stored reasons.
+
+EVENTS / BARBARIANS
+- 15+ events with choices and tradeoffs.
+- Barbarian camps: max 1 per 40 unowned land tiles, respawn every 15 turns,
+  reward on clearing, raiders scale with era.
+
+VICTORY
+- Domination (hold all original capitals), Science (final tech + final
+  project), Culture (target = f(map size, num AIs) in config.py + N
+  wonders), Score at turn limit (default 300).
+- Score formula explicit in config.py with per-component weights and caps.
+- Defeat: lose all cities. End screen with ASCII graphs per faction.
+
+=========================================================================
+AI (the make-or-break feature)
+=========================================================================
+- BeliefMap: last_seen units/cities with turn stamp and decay. The planner
+  reads ONLY from beliefs, never ground truth. TEST: assert planner inputs
+  are a subset of beliefs (no-cheat proof).
+- Utility: goal_score = w_need*need + w_opp*opportunity - w_risk*risk with
+  weights per personality in personalities.py. Goals: expand, defend,
+  attack(target), tech, trade, wonder.
+- Candidate budget: evaluate top-3 nearest enemy cities + top-2 weakest;
+  cache path lengths.
+- Unit roles: explorer, defender, strike force, escort, settler, worker.
+  Strike force gathers before attacking; wounded units retreat and heal;
+  ranged units stay behind frontline; settlers/workers get escorts.
+- Difficulty: yield multipliers AND planning_depth (Easy greedy; Brutal
+  plans strike-force assembly 2 turns ahead). Documented; no vision cheats.
+- --debug-ai overlay: current goal, roles, threat map per faction.
+- Performance: AI turn < 1.5s late game on Medium (pytest benchmark fails
+  if exceeded).
+
+=========================================================================
+UI (curses)
+=========================================================================
+- Map viewport with cursor + scrolling (arrows/hjkl/yubn), right panel
+  (tile/unit/city), bottom log + key hints, top bar (turn, gold+/-, science,
+  culture, happiness).
+- Keys come from Keymap (single source of truth), rebindable in settings:
+  Enter select, Tab cycle idle units, Space next unit/end turn, f fortify,
+  s sentry, p pillage, b found city, w worker menu, a attack, g go-to,
+  c city, t tech, d diplomacy, m minimap, e end turn, S save, L load,
+  q quit(confirm), ? help.
+- "Needs orders" auto-cycling. Attack preview popup. City screen with tile
+  grid, production queue (reorder/remove/buy), happiness breakdown. Tech
+  screen: scrollable tree with prereq lines. Diplomacy screen (respects
+  contact/fog).
+- Colors: faction colors distinct in 8-color palette; --colorblind uses
+  distinct border glyphs (- = ~) not just color; --mono pure ASCII.
+- Minimal animation (blink on attacked unit), no flicker.
+
+SAVE / SETTINGS
+- XDG paths: ~/.local/share/dominion/saves, ~/.config/dominion/settings.json
+- Atomic writes (*.tmp then os.replace). Autosave every 10 turns + on quit.
+- SAVE_VERSION + migration registry {from_version: fn}; version mismatch
+  shows an error screen, never crashes. Save stores RNG STATE, turn, and
+  command log.
+- Settings schema validated; unknown keys warn, don't crash.
+- New Game screen: seed, size, type, #AIs, difficulty, victory toggles,
+  faction choice.
+
+=========================================================================
+TESTING (required)
+=========================================================================
+- Golden test: fixed seed -> 50 turns -> state hash must equal stored hash.
+- Determinism: same seed + same commands => identical state hashes.
+- Save round-trip: every registered dataclass save->load->save byte-identical.
+- Combat property tests (stdlib random): damage in bounds, win prob in
+  [0,1], monotonic in strength.
+- Map invariants (starts, no 1-tile island, food within 3, connectivity).
+- Economy invariants (no unexplained negatives, overflow, disband trigger).
+- Tech DAG validator + dead-end test; JSON schema validation tests.
+- AI no-cheat test; turn-time benchmark; headless sim smoke (5 seeds x 200
+  turns); UI smoke at 100x30 and 200x60 (pty or curses mock).
+- Migration test loading a v1 fixture into current version.
+
+=========================================================================
+BALANCE / SIMULATION
+=========================================================================
+- python -m dominion --simulate --ais 4 --turns 200 --seed 42 [--json]
+- tools/balance.py runs sim matrix and GENERATES BALANCE.md (tables + ASCII
+  plots). Acceptance (fail the check otherwise): over 100 seeds no
+  personality wins >55%; mean game length in [180,280] turns on Medium;
+  zero crashes over 20 seeds. Extra sanity: 1 player + 0 AIs for 300 turns
+  ends cleanly via score victory.
+
+=========================================================================
+BUILD ORDER + DEFINITION OF DONE
+=========================================================================
+Phase 0  VERTICAL SLICE: 20x15 map, 1 AI, Warrior only, move/attack, end
+         turn, save/load, curses loop. DoD: playable 20 turns, save/load
+         works, architecture rules (Commands, rng, state) already in place.
+Phase 1  Core models, config, RNG, loader+validator, map gen, hashing,
+         golden tests. DoD: map invariants + determinism tests green.
+Phase 2  UI shell: viewport, per-faction fog, minimap, Keymap, UI smoke
+         test. DoD: renders at 100x30 and 200x60, no exceptions.
+Phase 3  Movement, A*, go-to, vision, caches. DoD: pathfinding benchmark.
+Phase 4  Cities, economy, production, borders, happiness, trade.
+         DoD: economy invariants green.
+Phase 5  Tech tree, research, workers, resources. DoD: DAG tests green.
+Phase 6  Combat, promotions, capture, preview. DoD: property tests green.
+Phase 7  Turn manager + AI (beliefs, planner, personalities, debug
+         overlay). DoD: no-cheat test, AI turn < 1.5s.
+Phase 8  Diplomacy, events, barbarians. DoD: AI-vs-AI sim shows wars,
+         treaties, and events firing.
+Phase 9  Victories, end screen, migrations, settings, crash handling.
+Phase 10 Sim matrix, balance.py -> BALANCE.md, README.md, EXTENDING.md
+         (worked example: add a unit/tech/building via JSON only), perf
+         pass. DoD: balance acceptance thresholds met.
+
+CUT LIST (if time-constrained, cut in this order): animations, promotions
+beyond 6, culture victory graph, wonders beyond 4. Never cut tests.
+
+After Phase 10, give a final summary and how to launch the game.
+START NOW with Phase 0.
