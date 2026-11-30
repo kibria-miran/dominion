@@ -10,8 +10,8 @@ from dominion.core.rng import GameRNG
 
 # Golden digests for tiny / seed 1234 / 2 AI / human aurelia.  These pin the
 # complete simulation so accidental rule, ordering, or RNG changes are caught.
-GOLDEN_INITIAL = "385b9e365e5ac9d3d1fac0a09b73787511647a06836af2ee99019d64f0bed5ca"
-GOLDEN_AFTER_5_ROUNDS = "c86984ee77893d5043cabb03ff1ad6a3933793261fd4bf05399c548aa582b074"
+GOLDEN_INITIAL = "cbd42114bed88ea3391df6278058cc3d72a8d36accd793964226d1ec06fee3b4"
+GOLDEN_AFTER_5_ROUNDS = "cbf8b01f215fccf405cb516a9d7057cc14cf728b51c77cf34e492c16999a8d3f"
 
 
 def _new_state():

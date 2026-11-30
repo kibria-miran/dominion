@@ -1,0 +1,73 @@
+[
+  {
+    "id": "pyramids",
+    "name": "Pyramids",
+    "cost": 160,
+    "tech": "masonry",
+    "effects": {
+      "prod": 2,
+      "culture": 2
+    }
+  },
+  {
+    "id": "great_library",
+    "name": "Great Library",
+    "cost": 180,
+    "tech": "writing",
+    "effects": {
+      "science": 3,
+      "culture": 2
+    }
+  },
+  {
+    "id": "oracle",
+    "name": "Oracle",
+    "cost": 150,
+    "tech": "philosophy",
+    "effects": {
+      "culture": 3,
+      "happiness": 1
+    }
+  },
+  {
+    "id": "grand_canal",
+    "name": "Grand Canal",
+    "cost": 300,
+    "tech": "engineering",
+    "effects": {
+      "gold": 6,
+      "culture": 3,
+      "happiness": 1
+    }
+  },
+  {
+    "id": "hanging_gardens",
+    "name": "Hanging Gardens",
+    "cost": 170,
+    "tech": "calendar",
+    "effects": {
+      "food": 4,
+      "happiness": 2
+    }
+  },
+  {
+    "id": "colossus",
+    "name": "Colossus",
+    "cost": 260,
+    "tech": "metallurgy",
+    "effects": {
+      "gold": 7,
+      "culture": 2
+    }
+  },
+  {
+    "id": "apollo_program",
+    "name": "Apollo Program",
+    "cost": 300,
+    "tech": "space_flight",
+    "effects": {
+      "science_win": 1,
+      "science": 4
+    }
+  }
+]

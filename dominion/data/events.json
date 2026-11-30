@@ -1,0 +1,267 @@
+[
+  {
+    "id": "river_flood",
+    "title": "River Flood",
+    "description": "Spring rains swell the river past its banks.",
+    "min_era": 1,
+    "choices": [
+      {
+        "label": "Rebuild the levees (-20 Gold, +1 Happiness)",
+        "effects": {
+          "gold": -20,
+          "happiness": 1
+        }
+      },
+      {
+        "label": "Move the market (+25 Gold)",
+        "effects": {
+          "gold": 25
+        }
+      }
+    ]
+  },
+  {
+    "id": "bumper_crop",
+    "title": "Bumper Crop",
+    "description": "Perfect weather promises an exceptional harvest.",
+    "min_era": 1,
+    "choices": [
+      {
+        "label": "Store the surplus (+2 Food)",
+        "effects": {
+          "food": 2
+        }
+      },
+      {
+        "label": "Sell it abroad (+30 Gold)",
+        "effects": {
+          "gold": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": "bandits",
+    "title": "Bandit Trouble",
+    "description": "Brigands prey on travelers near your lands.",
+    "min_era": 1,
+    "choices": [
+      {
+        "label": "Hire guards (-25 Gold)",
+        "effects": {
+          "gold": -25,
+          "happiness": 1
+        }
+      },
+      {
+        "label": "Ignore them (-1 Happiness)",
+        "effects": {
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "wanderers",
+    "title": "Wandering Artisans",
+    "description": "A troupe of skilled craftsmen seeks a home.",
+    "min_era": 1,
+    "choices": [
+      {
+        "label": "Welcome them (+1 Population)",
+        "effects": {
+          "population": 1
+        }
+      },
+      {
+        "label": "Turn them away (+10 Gold)",
+        "effects": {
+          "gold": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "gold_vein",
+    "title": "Gold Vein",
+    "description": "Prospectors strike a rich vein in the hills.",
+    "min_era": 2,
+    "choices": [
+      {
+        "label": "Charter a mine (+40 Gold)",
+        "effects": {
+          "gold": 40
+        }
+      },
+      {
+        "label": "Claim it for the crown (+1 Culture)",
+        "effects": {
+          "culture": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "comet",
+    "title": "Comet Sighted",
+    "description": "A bright comet divides learned opinion.",
+    "min_era": 2,
+    "choices": [
+      {
+        "label": "Fund the astronomers (+15 Science)",
+        "effects": {
+          "science": 15
+        }
+      },
+      {
+        "label": "Declare an omen (+2 Culture)",
+        "effects": {
+          "culture": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "desert_storm",
+    "title": "Desert Storm",
+    "description": "A sandstorm batters the frontier caravans.",
+    "min_era": 2,
+    "choices": [
+      {
+        "label": "Aid the caravans (-15 Gold)",
+        "effects": {
+          "gold": -15
+        }
+      },
+      {
+        "label": "Salvage what remains (+10 Production)",
+        "effects": {
+          "prod": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "plague_rumors",
+    "title": "Rumors of Plague",
+    "description": "Merchants whisper of sickness to the east.",
+    "min_era": 2,
+    "choices": [
+      {
+        "label": "Quarantine the ports (-20 Gold)",
+        "effects": {
+          "gold": -20,
+          "happiness": -1
+        }
+      },
+      {
+        "label": "Trust in fortune (+5 Gold)",
+        "effects": {
+          "gold": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "great_thinker",
+    "title": "A Great Thinker",
+    "description": "A brilliant philosopher seeks your patronage.",
+    "min_era": 3,
+    "choices": [
+      {
+        "label": "Sponsor the academy (+25 Science)",
+        "effects": {
+          "science": 25
+        }
+      },
+      {
+        "label": "Commission a treatise (+3 Culture)",
+        "effects": {
+          "culture": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "market_boom",
+    "title": "Market Boom",
+    "description": "Trade fairs draw merchants from every nation.",
+    "min_era": 3,
+    "choices": [
+      {
+        "label": "Tax the fairs (+50 Gold)",
+        "effects": {
+          "gold": 50
+        }
+      },
+      {
+        "label": "Lower the tolls (+2 Happiness, +1 Culture)",
+        "effects": {
+          "happiness": 2,
+          "culture": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "drill_sergeant",
+    "title": "Legendary Drillmaster",
+    "description": "A famed soldier offers to train your levies.",
+    "min_era": 3,
+    "choices": [
+      {
+        "label": "Put him on the payroll (+5 unit_xp)",
+        "effects": {
+          "unit_xp": 5
+        }
+      },
+      {
+        "label": "Send him to the frontier (+1 unit)",
+        "effects": {
+          "unit": "warrior"
+        }
+      }
+    ]
+  },
+  {
+    "id": "border_incident",
+    "title": "Border Incident",
+    "description": "A skirmish flares up along a contested border.",
+    "min_era": 3,
+    "choices": [
+      {
+        "label": "Apologize and pay (-30 Gold, +5 Diplomacy)",
+        "effects": {
+          "gold": -30,
+          "diplomacy": 5
+        }
+      },
+      {
+        "label": "Refuse to apologize (-5 Diplomacy)",
+        "effects": {
+          "diplomacy": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "artisan_guild",
+    "title": "Rise of the Guilds",
+    "description": "Craftsmen demand recognition and privilege.",
+    "min_era": 4,
+    "choices": [
+      {
+        "label": "Grant a charter (+30 Production)",
+        "effects": {
+          "prod": 30
+        }
+      },
+      {
+        "label": "Collect a fee (+45 Gold)",
+        "effects": {
+          "gold": 45
+        }
+      }
+    ]
+  }
+]
