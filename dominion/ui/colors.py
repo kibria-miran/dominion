@@ -48,17 +48,16 @@ def init_colors() -> bool:
         curses.start_color()
         curses.use_default_colors()
         for name, fg in TERRAIN_COLORS.items():
-            _pair(16 + len(_pairs), fg, -1)
+            _pair(fg, -1)
         for name, fg in UI_COLORS.items():
-            _pair(40 + len(UI_COLORS) - len([k for k in UI_COLORS
-                                             if k not in _pairs]), fg, -1)
+            _pair(fg, -1)
         _initialized["ok"] = True
         return True
     except curses.error:
         return False
 
 
-def _pair(index: int, fg: int, bg: int) -> int:
+def _pair(fg: int, bg: int) -> int:
     key = (fg, bg)
     if key not in _pairs:
         try:
